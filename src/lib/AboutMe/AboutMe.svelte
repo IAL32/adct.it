@@ -1,13 +1,13 @@
 <script>
-	import { Col, Icon, Row } from '@sveltestrap/sveltestrap';
+	import Icon from '$lib/Icon.svelte';
 	import EducationPiece from '$lib/Education/EducationPiece.svelte';
 </script>
 
 <!-- Mobile-only header: small avatar inline with the name -->
-<div class="d-md-none d-print-none mobile-header mt-4">
+<div class="mobile-only mobile-header">
 	<!-- svelte-ignore a11y-img-redundant-alt -->
 	<img
-		src="img/profile_picture.png"
+		src="/img/profile_picture.png"
 		alt="Photo of Adrian Castro"
 		class="mobile-avatar" />
 	<div class="mobile-header-text">
@@ -20,10 +20,10 @@
 	</div>
 </div>
 
-<Row class="d-flex align-items-start about-row">
-	<Col xs="12" md>
+<div class="about-row">
+	<div class="about-main">
 		<!-- Desktop-only name + languages (mobile uses .mobile-header above) -->
-		<div class="d-none d-md-block d-print-block mt-5">
+		<div class="desktop-only about-head">
 			<h1>Adrian Castro</h1>
 			<p class="headline">Backend Tech Lead at Specter &middot; Distributed systems, data platforms, APIs</p>
 
@@ -34,18 +34,18 @@
 		</div>
 
 		<!-- Print-only education entries: sit below the languages on print -->
-		<div class="d-none d-print-block print-education-list mt-2">
+		<div class="print-only print-education-list">
 			<p class="print-education">
-				<img class="brand-logo" alt="TUM" src="img/icon-tum.png" />
+				<img class="brand-logo" alt="TUM" src="/img/icon-tum.png" />
 				M.Sc. Data Engineering @ TUM, 2019 – 2022
 			</p>
 			<p class="print-education">
-				<img class="brand-logo" alt="UniMiB" src="img/icon-unimib.png" />
+				<img class="brand-logo" alt="UniMiB" src="/img/icon-unimib.png" />
 				B.Sc. Computer Science @ UniMiB, 2016 – 2019
 			</p>
 		</div>
 
-		<Row class="mt-3 d-print-none" id="education">
+		<div class="no-print" id="education">
 			<EducationPiece
 				location="2019 – 2022"
 				alt="TUM"
@@ -58,58 +58,50 @@
 				logo="icon-unimib.png"
 				degree="B.Sc. Computer Science"
 				name="UniMiB" />
-		</Row>
-	</Col>
-	<Col md="auto" class="pic d-none d-md-block d-print-block">
+		</div>
+	</div>
+	<div class="pic desktop-only">
 		<!-- svelte-ignore a11y-img-redundant-alt -->
-		<img src="img/profile_picture.png" alt="Photo of Adrian Castro" style="width: 150px" />
+		<img src="/img/profile_picture.png" alt="Photo of Adrian Castro" style="width: 150px" />
 		<p>
-			<img src="img/icon-github.png" alt="" class="social-logo" />
+			<img src="/img/icon-github.png" alt="" class="social-logo" />
 			<a href="https://github.com/IAL32" target="_blank" rel="noopener noreferrer"
 				aria-label="GitHub: IAL32">IAL32</a>
 		</p>
 		<p>
-			<img src="img/icon-linkedin.png" alt="" class="social-logo" />
+			<img src="/img/icon-linkedin.png" alt="" class="social-logo" />
 			<a href="https://www.linkedin.com/in/adriandcastrot/" target="_blank" rel="noopener noreferrer"
 				aria-label="LinkedIn: adriandcastrot">adriandcastrot</a>
 		</p>
 		<p>
-			<img src="img/icon-xing.png" alt="" class="social-logo" />
-			<a href="https://www.xing.com/profile/Adrian_Castro11/" target="_blank" rel="noopener noreferrer"
-				aria-label="Xing: Adrian_Castro11">Adrian_Castro11</a>
-		</p>
-		<p>
-			<Icon name="envelope" aria-hidden="true" />
+			<Icon name="envelope" />
 			<a href="mailto:me@adct.it">me@adct.it</a>
 		</p>
-		<p class="d-none d-print-block">
+		<p class="print-only">
 			<a href="https://adct.it">
-				<Icon name="link-45deg" aria-hidden="true" />
+				<Icon name="link-45deg" />
 				Website
 			</a>
 		</p>
-		<p class="d-print-none">
+		<p class="no-print">
 			<button type="button" class="link-button" on:click={() => window.print()}>
-				<Icon name="printer" aria-hidden="true" />
+				<Icon name="printer" />
 				Print this page
 			</button>
 		</p>
-	</Col>
-</Row>
+	</div>
+</div>
 
 <!-- Mobile-only contact bar: horizontal icon row, placed after the header+education -->
-<div class="d-md-none d-print-none mobile-contacts">
+<div class="mobile-only mobile-contacts">
 	<a href="https://github.com/IAL32" target="_blank" rel="noopener noreferrer" aria-label="GitHub: IAL32">
-		<img src="img/icon-github.png" alt="" class="social-logo" />
+		<img src="/img/icon-github.png" alt="" class="social-logo" />
 	</a>
 	<a href="https://www.linkedin.com/in/adriandcastrot/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: adriandcastrot">
-		<img src="img/icon-linkedin.png" alt="" class="social-logo" />
+		<img src="/img/icon-linkedin.png" alt="" class="social-logo" />
 	</a>
-	<a href="https://www.xing.com/profile/Adrian_Castro11/" target="_blank" rel="noopener noreferrer" aria-label="Xing: Adrian_Castro11">
-		<img src="img/icon-xing.png" alt="" class="social-logo" />
-	</a>
-	<a href="mailto:me@adct.it" aria-label="Email me@adct.it"><Icon name="envelope" aria-hidden="true" /></a>
-	<button type="button" class="link-button d-print-none" aria-label="Print this page" on:click={() => window.print()}>
-		<Icon name="printer" aria-hidden="true" />
+	<a href="mailto:me@adct.it" aria-label="Email me@adct.it"><Icon name="envelope" /></a>
+	<button type="button" class="link-button" aria-label="Print this page" on:click={() => window.print()}>
+		<Icon name="printer" />
 	</button>
 </div>

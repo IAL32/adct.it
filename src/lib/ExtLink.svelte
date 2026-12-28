@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Icon } from '@sveltestrap/sveltestrap';
+	import Icon from '$lib/Icon.svelte';
 
 	export let href;
 </script>
 
 <a {href} target="_blank" rel="noopener noreferrer">
-	<Icon name="link-45deg" aria-hidden="true" />
+	<Icon name="link-45deg" />
 	<slot />
 </a>

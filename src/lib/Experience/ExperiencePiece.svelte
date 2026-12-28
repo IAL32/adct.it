@@ -1,6 +1,4 @@
 <script>
-	import { Col } from '@sveltestrap/sveltestrap';
-
 	export let position;
 	export let logo;
 	export let alt;
@@ -9,25 +7,25 @@
 	export let print = true;
 	export let compact = false;
 
-	const class_ = print ? '' : 'd-print-none';
+	const class_ = print ? '' : 'no-print';
 </script>
 
 {#if compact}
-	<Col xs="12" class={`compact-role ${class_}`}>
-		<img class="brand-logo" {alt} src={`img/${logo}`} />
-		<b>{position}</b> <span class="company">@ {company}</span>
+	<div class={`compact-role ${class_}`}>
+		<img class="brand-logo" {alt} src={`/img/${logo}`} />
+		<span class="compact-text"><b>{position}</b> <span class="company">@ {company}</span></span>
 		<span class="when">{when}</span>
-	</Col>
+	</div>
 {:else}
-	<Col xs="12" class={`experience-piece ${class_}`}>
+	<div class={`experience-piece ${class_}`}>
 		<div class="role-header">
 			<h3 class="role-title">
-				<img class="brand-logo" {alt} src={`img/${logo}`} />
+				<img class="brand-logo" {alt} src={`/img/${logo}`} />
 				<span>{position}</span>
 				<span class="company">@ {company}</span>
 			</h3>
 			<span class="when">{when}</span>
 		</div>
 		<slot />
-	</Col>
+	</div>
 {/if}

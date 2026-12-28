@@ -10,23 +10,28 @@
 		<ExperienceRole position="Backend Tech Lead" when="Sep 2026 – Present">
 			<ul>
 				<li>
-					Built the company's <b>MCP server</b> from scratch and led the design and rollout of most
-					new public APIs.
+					Lead the backend behind Specter's data platform: shape its technical direction and the
+					product roadmap together with Product and leadership.
 				</li>
 				<li>
-					Design and build distributed systems that process large volumes of data reliably and
-					securely.
+					Took Specter into the AI ecosystem by building its <b>MCP server</b> from scratch, so
+					customers' AI assistants can work directly with Specter data.
 				</li>
 				<li>
-					Lead architectural decisions across the platform, focusing on scalability and performance
-					under high load.
+					Designed and built Specter's AI research agent from the ground up, then opened it to
+					customers through our API and MCP so they can automate it themselves.
 				</li>
 				<li>
-					Drive cross-functional initiatives with Product, Design and Engineering, and help shape the
-					technical roadmap with leadership.
+					Made the API safe to open up at scale: controlled access, usage limits and protection
+					against automated abuse.
 				</li>
 				<li>
-					Mentor engineers through design reviews, pair programming and knowledge sharing.
+					Own the backend's speed and reliability, with clear targets the whole team tracks and
+					improves against.
+				</li>
+				<li>
+					Manage and mentor engineers through design and code reviews, and modernise infrastructure
+					and delivery pipelines to keep the whole team fast.
 				</li>
 				<li>Bringing good vibes and good food</li>
 			</ul>
@@ -42,8 +47,7 @@
 		logo="icon-tacto.png">
 		<ul>
 			<li>
-				Mostly focused on the <b>Analytics product</b>, which is responsible for driving 60% of
-				Tacto's ARR, per time of writing.
+				Focused on the <b>Analytics product</b>, which drives 60% of Tacto's ARR, at time of writing.
 			</li>
 			<li>
 				Designed and shipped end-to-end features in a multi-tenant SaaS platform, from data

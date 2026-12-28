@@ -1,20 +1,16 @@
 <script>
-	import { Col, Row } from '@sveltestrap/sveltestrap';
-
 	export let title;
 	export let avoidBreak = false;
 	export let print = true;
 
-	const class_ = (print ? '' : 'd-print-none') + '' + (avoidBreak ? 'print-avoid-break' : '');
+	const class_ = ['block', print ? '' : 'no-print', avoidBreak ? 'print-avoid-break' : '']
+		.filter(Boolean)
+		.join(' ');
 </script>
 
-<Row class={class_}>
-	<Col xs="12" md="2" class="part-content-title">
-		<h2>{title}</h2>
-	</Col>
-	<Col xs="12" md="10" class="part-content">
-		<Row>
-			<slot />
-		</Row>
-	</Col>
-</Row>
+<section class={class_}>
+	<h2 class="part-content-title">{title}</h2>
+	<div class="part-content">
+		<slot />
+	</div>
+</section>

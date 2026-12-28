@@ -1,20 +1,201 @@
-body {
-  font-family: Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.45;
-  color: #222;
+/* ---------- Tokens ---------- */
+:root {
+  --text: #222;
+  --text-soft: #444;
+  --muted: #5f6670;
+  --accent: #bd2130;
+  --rule: #999;
+  --rule-soft: #ddd;
+
+  /* Type scale */
+  --fs-xs: 0.875rem; /* dates, small print */
+  --fs-sm: 0.9375rem; /* education, section titles */
+  --fs-base: 1rem;
+  --fs-md: 1.0625rem; /* headline, timeline roles */
+  --fs-lg: 1.25rem; /* company / role titles */
+  --fs-xl: 2.5rem; /* page title */
+
+  /* Horizontal page padding: roomier on phones than the old 15px */
+  --gutter: 20px;
 }
 
-.headline {
-  margin: 4px 0 6px;
-  font-size: 1.1em;
-  color: #444;
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+/* ---------- Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  color: var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+h1 {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+}
+p {
+  margin: 0 0 1rem;
+}
+ul,
+ol {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+img {
+  max-width: 100%;
+  border: 0;
+}
+small {
+  font-size: var(--fs-xs);
+}
+b {
+  font-weight: bold;
 }
 
 a {
-  color: #bd2130;
+  color: var(--accent);
   text-decoration: none;
-  border-bottom: 1px dotted #999;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+/* ---------- Layout ---------- */
+main {
+  padding: 1rem 0 3rem;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Visibility helpers (replace Bootstrap's d-* utilities) */
+.desktop-only,
+.print-only {
+  display: none;
+}
+@media (min-width: 768px) {
+  .desktop-only {
+    display: block;
+  }
+  .mobile-only {
+    display: none !important;
+  }
+}
+@media print {
+  .desktop-only,
+  .print-only {
+    display: block;
+  }
+  .mobile-only,
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Section: title column + content column on wide screens (and in print) */
+.block {
+  display: block;
+}
+@media (min-width: 768px) {
+  .block {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+}
+/* Print uses flex: grid containers don't split across pages reliably */
+@media print {
+  .block {
+    display: flex;
+    align-items: flex-start;
+    column-gap: 1.5rem;
+  }
+  .part-content-title {
+    flex: 0 0 9.5rem;
+  }
+  .part-content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.part-content-title,
+.part-content {
+  margin-top: 16px;
+}
+.part-content-title {
+  margin-bottom: 16px;
+  font-size: var(--fs-sm);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+@media screen and (max-width: 767.98px) {
+  .part-content-title {
+    padding-bottom: 4px;
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+}
+
+.skills p {
+  margin-bottom: 4px;
+}
+
+/* ---------- About ---------- */
+.about-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.about-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pic {
+  flex: none;
+}
+.pic > p {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+.about-head {
+  margin-top: 3rem;
+}
+.headline {
+  margin: 4px 0 6px;
+  font-size: var(--fs-md);
+  color: var(--text-soft);
+}
+.social-logo {
+  width: 16px;
+  height: 16px;
 }
 
 .link-button {
@@ -22,18 +203,78 @@ a {
   border: none;
   padding: 0;
   font: inherit;
-  color: #bd2130;
-  border-bottom: 1px dotted #999;
+  color: var(--accent);
+  border-bottom: 1px dotted var(--rule);
   cursor: pointer;
 }
 .link-button:focus-visible {
-  outline: 2px solid #bd2130;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.social-logo {
-  width: 16px;
-  height: 16px;
+.mobile-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.5rem;
+}
+.mobile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mobile-header-text h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.mobile-header-text small {
+  display: block;
+  margin-top: 4px;
+}
+.mobile-contacts {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-lg);
+}
+.mobile-contacts a,
+.mobile-contacts .link-button {
+  border-bottom: none;
+  color: var(--accent);
+}
+.mobile-contacts .social-logo {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Education ---------- */
+#education {
+  margin-top: 1rem;
+}
+@media screen and (min-width: 768px) {
+  #education {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 32px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 16px;
+  }
+}
+.education-entry {
+  margin-bottom: 4px;
+  line-height: 1.4;
+  font-size: var(--fs-sm);
+}
+.education-entry .brand-logo {
+  margin-right: 6px;
+}
+.education-dates {
+  white-space: nowrap;
 }
 
 .brand-logo {
@@ -44,25 +285,7 @@ a {
   vertical-align: middle;
 }
 
-.education-entry {
-  margin-bottom: 4px;
-  line-height: 1.4;
-  font-size: 0.92em;
-}
-.education-entry .brand-logo {
-  margin-right: 6px;
-}
-.education-dates {
-  white-space: nowrap;
-}
-
-@media screen and (min-width: 768px) {
-  #education {
-    border-bottom: 1px solid #999;
-    padding-bottom: 16px;
-  }
-}
-
+/* ---------- Experience ---------- */
 .role-header,
 .timeline-role-header,
 .compact-role {
@@ -71,22 +294,34 @@ a {
   flex-wrap: wrap;
   gap: 0 8px;
 }
-.role-header .when,
-.timeline-role-header .when,
-.compact-role .when {
+.when {
   margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  font-weight: normal;
+  white-space: nowrap;
 }
+/* On phones the date drops to its own line instead of wrapping awkwardly */
+@media (max-width: 575.98px) {
+  .when {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+  .role-header .when {
+    margin-top: 2px;
+  }
+}
+
 .company {
   font-weight: normal;
 }
 .role-title {
-  font-size: 20px;
+  font-size: var(--fs-lg);
   font-weight: bold;
   margin-top: 0.83em;
   margin-bottom: 0;
 }
 .role-title .brand-logo {
-  vertical-align: middle;
   margin-right: 8px;
 }
 .role-timeline {
@@ -99,6 +334,11 @@ a {
   padding-left: 24px;
   padding-bottom: 12px;
 }
+.timeline-role::before,
+.timeline-role::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 .timeline-role::before {
   content: "";
   position: absolute;
@@ -107,7 +347,7 @@ a {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #999;
+  background: var(--rule);
 }
 .timeline-role:not(:last-child)::after {
   content: "";
@@ -115,146 +355,94 @@ a {
   left: 0;
   top: calc(0.5em + 15px);
   bottom: 4px;
-  width: 1px;
-  background: #999;
+  width: 0;
+  border-left: 1px solid var(--rule); /* borders print even without "Background graphics" */
 }
 .timeline-role-title {
-  font-size: 17px;
+  font-size: var(--fs-md);
   font-weight: bold;
 }
-.part-content-title h2 {
-  font-size: 1em;
-  font-weight: inherit;
-  margin: 0;
-}
-
-.pic > p {
-  margin-top: 2px;
-  margin-bottom: 2px;
-}
-
-.part-content-title,
-.part-content {
-  margin-top: 16px;
-}
-
-.part-content-title {
-  margin-bottom: 16px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.9em;
-  color: #444;
-}
-
-.when {
-  font-size: 15px;
-  color: #6c757d;
-  font-weight: normal;
-  white-space: nowrap;
-}
-
-.skills p {
-  margin-bottom: 4px;
-}
-
 .compact-role {
   padding-top: 4px;
   padding-bottom: 4px;
   line-height: 1.4;
 }
+.compact-text {
+  min-width: 0;
+}
 .compact-role .brand-logo {
-  vertical-align: middle;
   margin-right: 4px;
 }
 
-.mobile-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.mobile-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
-}
-.mobile-header-text h1 {
-  margin: 0;
-  font-size: 24px;
-  line-height: 1.1;
-}
-.mobile-header-text small {
-  display: block;
-  margin-top: 4px;
-}
-.mobile-contacts {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 12px 0;
-  border-bottom: 1px solid #999;
-  font-size: 20px;
-}
-.mobile-contacts a,
-.mobile-contacts .link-button {
-  border-bottom: none;
-  color: #bd2130;
-}
-.mobile-contacts .social-logo {
-  width: 20px;
-  height: 20px;
-}
-
-@media screen and (max-width: 992px) {
-  .part-content {
-    padding-left: 16px !important;
-  }
-  .part-content-title {
-    padding-left: 0;
-    padding-right: 0;
+@media (min-width: 768px) {
+  ul,
+  ol {
+    padding-left: 2rem;
   }
 }
 
-@media screen and (max-width: 767.98px) {
-  .part-content-title {
-    padding-bottom: 4px;
-    margin-bottom: 0;
-    border-bottom: 1px solid #ddd;
-  }
-}
-
+/* ---------- Footer (unused by default) ---------- */
 footer {
   padding-top: 3rem;
   padding-bottom: 3rem;
+  color: var(--muted);
+}
+.footer-row {
+  display: flex;
+  justify-content: space-between;
 }
 
-.container {
-  max-width: 960px;
-}
-
-i.fas {
-  font-size: 12px;
+/* ---------- Print ---------- */
+@page {
+  size: A4;
+  margin: 8mm 12mm;
 }
 
 @media print {
-  /* Force two-column AboutMe layout regardless of print viewport width */
-  .about-row {
-    flex-wrap: nowrap !important;
+  /* Everything is rem-based, so this scales the whole page down to fit one A4 sheet */
+  html {
+    font-size: 12px;
   }
-  .about-row > .col-12 {
-    flex: 1 1 0% !important;
-    max-width: 100% !important;
-    width: auto !important;
+  main {
+    padding: 0;
   }
-  .about-row > .pic {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    max-width: 280px !important;
+  .about-head {
+    margin-top: 0;
   }
-
+  .part-content-title,
+  .part-content {
+    margin-top: 8px;
+  }
+  .part-content-title {
+    margin-bottom: 8px;
+    flex-basis: 6.5rem;
+  }
+  .role-title {
+    margin-top: 0.35em;
+  }
+  ul,
+  ol {
+    margin-bottom: 0.4rem;
+  }
+  .timeline-role {
+    padding-bottom: 4px;
+  }
+  .brand-logo {
+    height: 18px;
+  }
+  .compact-role {
+    padding-top: 1px;
+    padding-bottom: 1px;
+  }
+  .about-row,
+  .about-main {
+    margin-bottom: 0;
+  }
+  .skills p {
+    margin-bottom: 2px;
+  }
   .print-education-list {
+    margin-top: 0.5rem;
     margin-bottom: 8px;
   }
   .print-education {
@@ -269,24 +457,28 @@ i.fas {
     text-decoration: none;
   }
 
-  i.fas.fa-external-link-alt {
-    display: none;
+  h1,
+  h2,
+  h2 img,
+  h3,
+  h4,
+  h5,
+  h6 {
+    page-break-after: avoid;
+    break-inside: avoid;
   }
 
-  h1, h2, h2 img, h3, h4, h5, h6 { page-break-after:avoid; break-inside: avoid; }
-
-  .print-avoid-break div {
+  .print-avoid-break > div {
     break-inside: avoid;
   }
 
   body {
-    line-height: 18px;
+    line-height: 1.3;
   }
 
   .pic {
     margin-top: 32px;
   }
-
   .pic > img {
     display: none;
   }
